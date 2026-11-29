@@ -1,10 +1,10 @@
 {
   "name": "quorum-chamber",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "node --test",
-    "check": "node --check core.js && node --check app.js && node --check worker.js"
+    "test": "node --test tests/frontend.test.mjs legacy/tests/core.test.js",
+    "check": "node --check web/app.js && node --check legacy/core.js && node --check legacy/app.js && node --check legacy/worker.js"
   }
 }

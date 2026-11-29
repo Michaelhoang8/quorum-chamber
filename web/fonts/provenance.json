@@ -1,0 +1,37 @@
+{
+  "licence": "SIL Open Font License 1.1; exact publisher files retained",
+  "files": [
+    {
+      "family": "Spline Sans",
+      "path": "web/fonts/SplineSans.ttf",
+      "url": "https://raw.githubusercontent.com/google/fonts/8b0a1d0f5983c89bc2b93f1b5fb55f9e252744b5/ofl/splinesans/SplineSans%5Bwght%5D.ttf",
+      "commit": "8b0a1d0f5983c89bc2b93f1b5fb55f9e252744b5",
+      "bytes": 146896,
+      "sha256": "65250939de0ab412d2b2349c9cb85304a5919fc3c5d4e74713a2d8a1f45f2947"
+    },
+    {
+      "family": "Spline Sans",
+      "path": "web/fonts/SplineSans-OFL.txt",
+      "url": "https://raw.githubusercontent.com/google/fonts/8b0a1d0f5983c89bc2b93f1b5fb55f9e252744b5/ofl/splinesans/OFL.txt",
+      "commit": "8b0a1d0f5983c89bc2b93f1b5fb55f9e252744b5",
+      "bytes": 4394,
+      "sha256": "45b2aa0796f435bd620d864b6b44ff08855dc575524f23ffb43161e69cb5dbfc"
+    },
+    {
+      "family": "Fragment Mono",
+      "path": "web/fonts/FragmentMono.ttf",
+      "url": "https://raw.githubusercontent.com/google/fonts/8f6cd0c1cdf938a8a31e246d8a9ba09b5f6cc830/ofl/fragmentmono/FragmentMono-Regular.ttf",
+      "commit": "8f6cd0c1cdf938a8a31e246d8a9ba09b5f6cc830",
+      "bytes": 125368,
+      "sha256": "0fe011f425873c2e0fc73a189e394e340ad48d2b9a99a576bdeec75cee000460"
+    },
+    {
+      "family": "Fragment Mono",
+      "path": "web/fonts/FragmentMono-OFL.txt",
+      "url": "https://raw.githubusercontent.com/google/fonts/8f6cd0c1cdf938a8a31e246d8a9ba09b5f6cc830/ofl/fragmentmono/OFL.txt",
+      "commit": "8f6cd0c1cdf938a8a31e246d8a9ba09b5f6cc830",
+      "bytes": 4405,
+      "sha256": "ef14426248ca0404eae1ae65e61802b1627b5ec33aab117fb36edf401a81636e"
+    }
+  ]
+}

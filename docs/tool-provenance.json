@@ -1,0 +1,35 @@
+{
+  "go_version": "go version go1.27.4 windows/amd64",
+  "go_executable_sha256": "8328d44e29aafb5779e4424c639fa18cbd0a437cf71faa0b0f1ccc7b2c6fb98c",
+  "toolchain_scope": "Reused existing project-owned official Go toolchain; no global install. Executable hash identifies local tool; this project did not re-download its release archive.",
+  "go_download_source": "https://go.dev/dl/",
+  "module_verification": "go mod verify passed; exact transitive dependencies/checksums in go.mod and go.sum",
+  "direct_modules": [
+    {
+      "module": "github.com/hashicorp/raft",
+      "version": "v1.8.0",
+      "license": "MPL-2.0",
+      "license_file": "docs/licenses/raft-v1.8.0-LICENSE.txt",
+      "license_sha256": "cdac356782ac15f1f37b8afc2a9ed38fb8b42fe2a9b600aa88ee0f841f59be12",
+      "primary_source": "https://pkg.go.dev/github.com/hashicorp/raft@v1.8.0"
+    },
+    {
+      "module": "github.com/hashicorp/raft-boltdb/v2",
+      "version": "v2.4.2",
+      "license": "MPL-2.0",
+      "license_file": "docs/licenses/v2-v2.4.2-LICENSE.txt",
+      "license_sha256": "977d08f671b26f63c6e8b9783aa1dc91ba8a01afe1aa10549281a9d388749857",
+      "primary_source": "https://pkg.go.dev/github.com/hashicorp/raft-boltdb/v2@v2.4.2"
+    },
+    {
+      "module": "go.etcd.io/bbolt",
+      "version": "v1.4.1",
+      "license": "MIT",
+      "license_file": "docs/licenses/bbolt-v1.4.1-LICENSE.txt",
+      "license_sha256": "c15d721c37e277a11584547de6d618541501f7aa10c4e32a945a4f9ff36cb0f6",
+      "primary_source": "https://pkg.go.dev/go.etcd.io/bbolt@v1.4.1"
+    }
+  ],
+  "font_inventory": "../web/fonts/provenance.json",
+  "inputs": "All configuration commands and fault traffic are explicitly authored fictional fixtures. No real customer/employer data is used."
+}

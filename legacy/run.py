@@ -6,7 +6,7 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parent
-ASSETS = {'/worker.js': ('worker.js', 'text/javascript'), '/': ('index.html', 'text/html'), '/style.css': ('style.css', 'text/css'),
+ASSETS = {'/fonts/SplineSans.ttf': ('../web/fonts/SplineSans.ttf', 'font/ttf'), '/fonts/FragmentMono.ttf': ('../web/fonts/FragmentMono.ttf', 'font/ttf'), '/worker.js': ('worker.js', 'text/javascript'), '/': ('index.html', 'text/html'), '/style.css': ('style.css', 'text/css'),
           '/app.js': ('app.js', 'text/javascript'), '/core.js': ('core.js', 'text/javascript')}
 
 

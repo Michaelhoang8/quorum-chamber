@@ -1,0 +1,14 @@
+{
+  "passed": true,
+  "download_sha256": "52f6cde906db257f950a2a22b430dba90e73200ee78ac4c5bb3ad4d410f6cedb",
+  "logical_receipts": 16,
+  "attempts": 24,
+  "replicas_replayed": 3,
+  "majority_write_index": 18,
+  "lost_reply_original_index": 19,
+  "logged_read_index": 21,
+  "node_1_restarted_pid": 23784,
+  "all_six_routes_open": true,
+  "method": "Python standard-library sequential receipt replay, exact hash/projection reconciliation, successful response binding and prescribed browser workflow checks. No Go implementation imported; no live mutation or new browser download.",
+  "verifier_sha256": "8311ecbf805598d9d18d165a83383bb37b3bfe279ded4eb00c0d3f041046f9ab"
+}

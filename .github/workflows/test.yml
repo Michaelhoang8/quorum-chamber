@@ -1,29 +1,52 @@
-name: Tests
+name: Real replication and recovery
 on: [push, pull_request]
 permissions:
   contents: read
 jobs:
   verify:
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 5
+    timeout-minutes: 12
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest]
-        node: ['22', '24']
-        include:
-          - os: windows-latest
-            node: '24'
+        os: [ubuntu-24.04, windows-2025]
     env:
       PYTHONUTF8: '1'
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.27.4'
       - uses: actions/setup-node@v4
         with:
-          node-version: ${{ matrix.node }}
+          node-version: '22'
       - uses: actions/setup-python@v5
         with:
           python-version: '3.13'
-      - run: node --test
+      - run: go mod download
+      - run: go mod verify
+      - run: go test ./...
+      - run: go vet ./...
+      - if: runner.os == 'Linux'
+        run: go test -race ./...
+      - run: npm test
       - run: npm run check
       - run: python -m unittest discover -s tests -v
+      - run: python scripts/verify_browser.py
+      - run: python -m unittest discover -s tests -v
+        working-directory: legacy
+      - if: runner.os == 'Windows'
+        run: go build -o .runtime/chamber.exe ./cmd/chamber
+      - if: runner.os != 'Windows'
+        run: go build -o .runtime/chamber ./cmd/chamber
+      - run: python scripts/validate.py --output .runtime/ci-study.json
+      - run: python scripts/verify.py --report .runtime/ci-study.json --output .runtime/ci-oracle.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: quorum-evidence-${{ matrix.os }}
+          path: |
+            .runtime/ci-study.json
+            .runtime/ci-oracle.json
+          include-hidden-files: true
+          if-no-files-found: ignore

@@ -1,6 +1,17 @@
+@font-face {
+  font-family: SplineSans;
+  src: url("/fonts/SplineSans.ttf") format("truetype");
+  font-weight: 300 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: FragmentMono;
+  src: url("/fonts/FragmentMono.ttf") format("truetype");
+  font-display: swap;
+}
 :root {
   font:
-    14px/1.65 Arial,
+    14px/1.65 SplineSans,
     sans-serif;
   color: #36403d;
   background: #f3f7f4;
@@ -22,7 +33,7 @@ header {
 }
 header a {
   font:
-    29px Georgia,
+    29px SplineSans,
     serif;
   color: inherit;
   text-decoration: none;
@@ -54,7 +65,7 @@ main {
 }
 h1,
 h2 {
-  font-family: Georgia, serif;
+  font-family: SplineSans, serif;
   font-weight: 400;
 }
 h1 {
@@ -209,7 +220,7 @@ input[type="range"] {
   border-style: dashed;
 }
 .acceptor h3 {
-  font: 23px Georgia;
+  font: 23px SplineSans;
   margin: 0 0 12px;
 }
 .acceptor p {
@@ -244,7 +255,7 @@ input[type="range"] {
   color: #849789;
 }
 #pending {
-  font: 14px Arial;
+  font: 14px SplineSans;
   color: #8aa090;
 }
 #messages {
@@ -351,7 +362,7 @@ header {
 }
 header a {
   font:
-    600 23px Arial,
+    600 23px SplineSans,
     sans-serif;
   letter-spacing: -0.7px;
 }
@@ -367,7 +378,7 @@ main {
 }
 h2 {
   font:
-    500 19px Arial,
+    500 19px SplineSans,
     sans-serif;
 }
 button,
@@ -420,7 +431,7 @@ details p,
 #chosen {
   color: #a1edcf;
   font:
-    42px/1.2 ui-monospace,
+    42px/1.2 FragmentMono,
     monospace;
   overflow-wrap: anywhere;
   margin: 16px 0;
@@ -440,7 +451,7 @@ details p,
   height: 30px;
   width: 42px;
   font:
-    11px ui-monospace,
+    11px FragmentMono,
     monospace;
   border: 1px solid #45605e;
   border-radius: 3px;
@@ -468,14 +479,14 @@ details p,
 }
 .acceptor > span {
   font:
-    9px ui-monospace,
+    9px FragmentMono,
     monospace;
   letter-spacing: 1.5px;
   color: #8ea6b0;
 }
 .acceptor h3 {
   font:
-    500 20px Arial,
+    500 20px SplineSans,
     sans-serif;
   margin: 16px 0;
 }

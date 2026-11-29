@@ -1,0 +1,24 @@
+{
+  "reviewed_at": "2026-11-29",
+  "reviewer": "independent analytics_engineering agent",
+  "scope": "Read-only state/node/controller/proxy/config and cmd entrypoint. No Go execution, fault drill, live endpoint access or file mutation by reviewer.",
+  "finding": {
+    "issue": "Unanchored chamber binary ignore also excluded cmd/chamber/main.go.",
+    "resolution": "Anchored /chamber and /chamber.exe; source discovery and git check-ignore verify entrypoint is not ignored."
+  },
+  "remaining_material_findings": [],
+  "observations": [
+    "Snapshot restore replays into temporary state before publication; copied snapshot/view ownership.",
+    "Duplicate reads retain original result.",
+    "Unknown command outcomes conservative; outstanding futures hold bounded admission slots.",
+    "Owned stdin EOF and exec handles; proxy shutdown closes and joins owned connections."
+  ],
+  "source_sha256": {
+    "cmd/chamber/main.go": "a6c9e68759444cc43ba2690c9e6f85bdb91db77f6b7fb5ad4057072c8a155e35",
+    "internal/cluster/config.go": "39e4ed422158e4a1dde39ca9915968bd510fa99edda26d485b25598e42ba6ec5",
+    "internal/cluster/controller.go": "f193e68ff425b9923a142dc4928c22e7605c79f7a9cc149dd7773d740ce8f898",
+    "internal/cluster/node.go": "592bc50fb57240b9aeea5c0e26b957cbfec32bbf6de48e642e4a5bd836b95f96",
+    "internal/cluster/proxy.go": "e187f66bb2c9c9eb01ed124401a9ebd75f98915717f314d857f1aec57327c3d2",
+    "internal/cluster/state.go": "6aaa6fd15c551a770329373a551cc140713d9699c82c6cee2e53525a77920cc4"
+  }
+}

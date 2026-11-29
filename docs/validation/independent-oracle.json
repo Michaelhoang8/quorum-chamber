@@ -1,0 +1,12 @@
+{
+  "verdict": "passed",
+  "replicas": 3,
+  "logical_receipts": 99,
+  "attempts": 121,
+  "stages": 11,
+  "unknown_outcomes": 2,
+  "ordinary_successful_operations": 98,
+  "real_time_order_pairs": 4723,
+  "scope": "Independent Python sequential replay, exact receipt/hash/projection checks, completed-before-started constraints and explicit recorded failure predicates. Not a general linearizability model checker or formal consensus proof.",
+  "report_sha256": "cd91a6ba4e4bbbad8a9588a7b0b00b7a0f756122bbb743337ac4b54e9d679b02"
+}

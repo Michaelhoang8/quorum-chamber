@@ -1,4 +1,6 @@
+.runtime/
 __pycache__/
 *.pyc
-.env
 node_modules/
+/chamber
+/chamber.exe

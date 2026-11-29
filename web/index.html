@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <title>Quorum Chamber · Replica inspection</title>
+    <link rel="stylesheet" href="/style.css" />
+    <script src="/app.js" type="module"></script>
+  </head>
+  <body>
+    <header class="masthead">
+      <a class="wordmark" href="/" aria-label="Quorum Chamber home"
+        ><svg viewBox="0 0 36 36" aria-hidden="true">
+          <path d="M18 3 33 29H3Z" />
+          <circle cx="18" cy="3" r="3" />
+          <circle cx="33" cy="29" r="3" />
+          <circle cx="3" cy="29" r="3" /></svg
+        ><span>QUORUM<br />CHAMBER</span></a
+      >
+      <p class="environment">
+        <span class="signal" id="connection-indicator"></span>Local TCP cluster
+        <span id="cluster-id">Connecting</span>
+      </p>
+      <div class="header-actions">
+        <button id="pause" class="quiet">Pause view</button
+        ><a href="/api/export" download="quorum-study.json">Export study</a>
+      </div>
+    </header>
+    <main>
+      <div class="page-heading">
+        <div>
+          <p class="eyebrow">Fixed membership · 3 voting replicas</p>
+          <h1>Replica inspection</h1>
+        </div>
+        <button id="open-command" class="primary">
+          Propose command <span aria-hidden="true">+</span>
+        </button>
+      </div>
+      <div class="sampling">
+        <p id="summary">Waiting for node observations.</p>
+        <p id="sample-time">—</p>
+      </div>
+      <p class="notice" id="notice" role="status" hidden></p>
+      <nav class="tabs" aria-label="Inspection views">
+        <button data-view="logs" aria-current="page">Replica logs</button
+        ><button data-view="registers">Registers</button
+        ><button data-view="transport">Transport</button
+        ><button data-view="history">Attempt journal</button>
+      </nav>
+      <div class="workbench">
+        <section class="primary-pane">
+          <div id="logs-view" class="view">
+            <div class="section-caption">
+              <h2>Replicated log</h2>
+              <div class="legend">
+                <span class="legend-committed">Applied</span
+                ><span class="legend-pending">Unapplied</span
+                ><span>Snapshot prefix</span>
+              </div>
+            </div>
+            <div id="replica-lanes" class="replica-lanes"></div>
+            <p class="footnote">
+              Physical retained log entries, sampled independently.
+              Snapshot-covered entries can remain on disk. A green cell means
+              the sampled applied index covers that entry.
+            </p>
+            <div class="selected-entry" id="entry-detail">
+              <p>Select a log entry to inspect its command.</p>
+            </div>
+          </div>
+          <div id="registers-view" class="view" hidden>
+            <div class="section-caption">
+              <h2>Materialized registers</h2>
+              <span>Replica-local observations</span>
+            </div>
+            <div id="register-table" class="table-scroll"></div>
+            <p class="footnote">
+              Inspection reads can be stale. Use a logged read command for a
+              majority-committed observation.
+            </p>
+          </div>
+          <div id="transport-view" class="view" hidden>
+            <div class="section-caption">
+              <h2>Directed TCP routes</h2>
+              <button class="quiet" id="heal-all">Heal all links</button>
+            </div>
+            <div id="transport-table" class="table-scroll"></div>
+            <p class="footnote">
+              Each route is a real local TCP proxy. Blocking closes its existing
+              sockets and rejects new connections. Byte counts cover both
+              directions of that route's streams since controller start.
+            </p>
+          </div>
+          <div id="history-view" class="view" hidden>
+            <div class="section-caption">
+              <h2>Observed attempts</h2>
+              <span id="history-count"></span>
+            </div>
+            <div id="history-table" class="table-scroll"></div>
+            <p class="footnote">
+              Unknown means a final reply was not observed. The command may have
+              committed. Retry the exact session and request ID to resolve its
+              original result.
+            </p>
+          </div>
+          <section class="receipts">
+            <div class="section-caption">
+              <h2>Recent logical receipts</h2>
+              <span id="receipt-count"></span>
+            </div>
+            <div id="receipt-list"></div>
+          </section>
+        </section>
+        <aside class="node-inspector" aria-label="Selected replica">
+          <div class="inspector-top">
+            <p class="eyebrow">Replica controls</p>
+            <select id="selected-node" aria-label="Replica to inspect">
+              <option value="n1">Node n1</option>
+              <option value="n2">Node n2</option>
+              <option value="n3">Node n3</option>
+            </select>
+          </div>
+          <div id="node-detail"></div>
+          <div class="node-actions">
+            <button data-action="isolate">Isolate replica</button
+            ><button data-action="snapshot">Create snapshot</button
+            ><button data-action="kill" class="danger">Kill process</button
+            ><button data-action="start">Restart process</button>
+          </div>
+          <div class="scope-note">
+            <h3>Execution boundary</h3>
+            <p>
+              Three Go processes on this machine. HashiCorp Raft performs
+              consensus; Bolt stores each node's log and stable state.
+            </p>
+            <p>
+              Commands and faults are fictional lab fixtures. No multi-host or
+              power-loss guarantee is measured.
+            </p>
+          </div>
+        </aside>
+      </div>
+    </main>
+    <footer>
+      <span>Raft 1.8.0 · Bolt persistence</span
+      ><span id="workspace-limits">2,048 logical receipts · 128 registers</span
+      ><span>Local experiment</span>
+    </footer>
+    <dialog id="command-dialog">
+      <form id="command-form">
+        <div class="dialog-heading">
+          <div>
+            <p class="eyebrow">Majority-committed operation</p>
+            <h2>Propose command</h2>
+          </div>
+          <button
+            type="button"
+            class="close"
+            id="close-command"
+            aria-label="Close command form"
+          >
+            ×
+          </button>
+        </div>
+        <div class="form-row">
+          <label
+            >Target replica<select name="node" id="command-node">
+              <option>n1</option>
+              <option>n2</option>
+              <option>n3</option>
+            </select></label
+          ><label
+            >Operation<select name="op">
+              <option value="cas">Compare and swap</option>
+              <option value="read">Logged read</option>
+            </select></label
+          >
+        </div>
+        <label
+          >Register key<input
+            name="key"
+            value="release"
+            maxlength="32"
+            required
+            pattern="[A-Za-z][A-Za-z0-9_.\-]{0,31}"
+        /></label>
+        <div class="form-row">
+          <label
+            >Expected version<input
+              name="expected"
+              type="number"
+              value="0"
+              min="0"
+              max="2048"
+              step="1"
+              required /></label
+          ><label
+            >New value<input
+              name="value"
+              value="release-2026.11"
+              maxlength="128"
+          /></label>
+        </div>
+        <details>
+          <summary>Request identity</summary>
+          <label
+            >Session ID<input name="session" maxlength="64" required /></label
+          ><label>Request ID<input name="id" maxlength="64" required /></label>
+        </details>
+        <label class="checkbox"
+          ><input type="checkbox" name="drop" /> Drop the reply after
+          commit</label
+        >
+        <p class="form-note">
+          A lost reply leaves an unknown result. The same session and request ID
+          resolve the original receipt. A repeated read returns that earlier
+          observation.
+        </p>
+        <p id="command-result" class="command-result" role="status" hidden></p>
+        <div class="dialog-actions">
+          <button type="button" class="quiet" id="fresh-command">
+            New request ID</button
+          ><button type="submit" class="primary" id="submit-command">
+            Submit command
+          </button>
+        </div>
+      </form>
+    </dialog>
+  </body>
+</html>

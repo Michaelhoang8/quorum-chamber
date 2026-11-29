@@ -1,0 +1,47 @@
+{
+  "reviewed_at": "2026-11-29",
+  "tool": "Root CUA, actual running app and native download",
+  "cluster": "ede5326c5da4168463e9cf3e58376641",
+  "workspace": ".runtime/demo",
+  "source_sha256": {
+    "cmd/chamber/main.go": "a6c9e68759444cc43ba2690c9e6f85bdb91db77f6b7fb5ad4057072c8a155e35",
+    "go.mod": "a5d6686504c1a46f6a3b03a378b8894d6dae0bd8556d1190d95d5d8e5038264a",
+    "go.sum": "ff9eb19dd4350474403e76dc00bd40cd9f287ef2224d0b5a888e7ef4e275a7ce",
+    "internal/cluster/config.go": "39e4ed422158e4a1dde39ca9915968bd510fa99edda26d485b25598e42ba6ec5",
+    "internal/cluster/controller.go": "f193e68ff425b9923a142dc4928c22e7605c79f7a9cc149dd7773d740ce8f898",
+    "internal/cluster/node.go": "592bc50fb57240b9aeea5c0e26b957cbfec32bbf6de48e642e4a5bd836b95f96",
+    "internal/cluster/proxy.go": "e187f66bb2c9c9eb01ed124401a9ebd75f98915717f314d857f1aec57327c3d2",
+    "internal/cluster/state.go": "6aaa6fd15c551a770329373a551cc140713d9699c82c6cee2e53525a77920cc4",
+    "internal/cluster/state_test.go": "bbbfd01415c89d216bf252edfad472a3cf2983f6538f555abf298cee998f9e24",
+    "web/app.js": "a20115a83fc91c412d19aab51a676b7f924e8143cd4bf5926eb30800400f22e4",
+    "web/index.html": "265ffd7fe6b7791e24c7861d81fc54491b525dc33ae3b952728345f4faefef16",
+    "web/style.css": "8de780f21611457cc9551eb8280d38511ceecefaec163634492ecb8ba98dc564"
+  },
+  "binary_sha256": "20ecf39a9dee56af78d9c9a44c9d2bde98d4bbd549aaaf676a5886e579e512f0",
+  "workflow": [
+    "Initial n1 leader term 2 / applied 16 / 13 fictional receipts",
+    "n3 snapshot persisted at index 16",
+    "n1 isolated on four directed routes; n3 elected in term 3",
+    "browser-review/release-1 rejected on n1, exact request committed on n3 at index 18 / release version 5",
+    "qa.retry lost reply after commit; exact retry resolved version 1 / original index 19",
+    "Register view showed minority lag, then convergence after six routes healed",
+    "n1 killed PID 1832 and restarted PID 23784 using existing durable files",
+    "Logged read read-after-heal-1 returned qa.retry version 1 / index 21",
+    "Native export retains 16 receipts, 24 attempts and three agreeing states"
+  ],
+  "screenshots": "screenshots.json",
+  "desktop_requested_viewport": [
+    1280,
+    720
+  ],
+  "mobile_requested_viewport": [
+    390,
+    844
+  ],
+  "mobile_document_and_client_width": 375,
+  "mobile_horizontal_overflow": false,
+  "fonts": "Spline Sans and bundled local fonts loaded",
+  "console": "No error or warning logs in reviewed flows",
+  "export_sha256": "52f6cde906db257f950a2a22b430dba90e73200ee78ac4c5bb3ad4d410f6cedb",
+  "limits": "Root-operated local browser review with fictional commands. Independently sampled states, not a synchronized cluster snapshot; no manual real-world workload or employer affiliation."
+}
