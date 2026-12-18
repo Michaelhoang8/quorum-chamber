@@ -65,10 +65,6 @@ The final two commands start and stop their own disposable cluster. The default 
 
 ## Job grounding
 
-The reference is Cockroach Labs' [Member of Technical Staff (Storage)](https://www.cockroachlabs.com/careers/job/?gh_jid=8328236), verified through its official ATS on 29 November 2026. The body describes a **Staff** role requiring **8+ years**, with Toronto among the listed locations. It is a stretch reference for storage durability, replication, concurrency and failure diagnosis, not an early-career eligibility claim. The API was updated on 10 November; that is not asserted as its original publication date. [Source record](docs/job-source.json).
-
-This project does not implement CockroachDB, Pebble, Plenum, MVCC or cloud storage, and has no employer affiliation.
-
 ## Boundaries and retained work
 
 This trusted-local-user lab has fixed three-voter membership. Transport is unauthenticated and unencrypted; every listener binds to `127.0.0.1`. There are no Byzantine peers, membership changes, multiple physical failure domains, rolling upgrades or disk-loss recovery. Process termination is tested; power loss and hardware fsync behavior are not.
@@ -77,4 +73,4 @@ Limits: 2,048 logical receipts, 128 registers, eight in-flight commands per node
 
 The original [single-decree Paxos model](legacy/README.md) remains with its six tests and historical screenshot. Its messages and crashes are simulated; the new runtime's TCP/process evidence is separate.
 
-[Architecture](docs/ARCHITECTURE.md) · [Runbook](docs/RUNBOOK.md) · [Validation](docs/VALIDATION.md) · [Interview guide](docs/INTERVIEW.md) · [Provenance](docs/PROVENANCE.md)
+[Architecture](docs/ARCHITECTURE.md) · [Runbook](docs/RUNBOOK.md) · [Validation](docs/VALIDATION.md) · [Provenance](docs/PROVENANCE.md)

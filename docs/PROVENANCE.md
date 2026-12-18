@@ -1,6 +1,6 @@
 # Provenance and licences
 
-All configuration commands and failure workloads are authored **fictional fixtures**. No employer repository, customer traffic, production metrics, credentials or private data is used. The application itself generates the retained RPC effects, log/snapshot state and timing observations during local execution.
+All configuration commands and failure workloads are authored **fictional fixtures**. No private repository, customer traffic, production metrics, credentials or private data is used. The application itself generates the retained RPC effects, log/snapshot state and timing observations during local execution.
 
 ## Dependencies
 
@@ -19,6 +19,5 @@ Spline Sans and Fragment Mono are bundled from pinned Google Fonts commits with 
 
 - Diego Ongaro and John Ousterhout, [In Search of an Understandable Consensus Algorithm](https://raft.github.io/raft.pdf), extended paper. The implementation uses HashiCorp's library rather than independently claiming to reproduce every paper feature.
 - Leslie Lamport, [Paxos Made Simple](https://lamport.org/pubs/paxos-simple.pdf), background for the separately retained original model.
-- [Cockroach Labs official role](https://www.cockroachlabs.com/careers/job/?gh_jid=8328236), verified live through its employer ATS on 29 November 2026. [Exact metadata and hash](job-source.json). Staff/8+ years and Toronto location are explicit; its API update timestamp is not called a publication date.
 
-The role guides a bounded learning project. No employer endorsement, employment history, CockroachDB/Pebble implementation, cloud deployment or production operations is implied. Actual browser evidence, automated process experiments and historical simulator captures are labeled separately.
+Actual browser evidence, automated process experiments and historical simulator captures are labeled separately.

@@ -31,5 +31,5 @@
     }
   ],
   "font_inventory": "../web/fonts/provenance.json",
-  "inputs": "All configuration commands and fault traffic are explicitly authored fictional fixtures. No real customer/employer data is used."
+  "inputs": "All configuration commands and fault traffic are explicitly authored fictional fixtures. No real customer data is used."
 }
