@@ -63,8 +63,6 @@ python scripts/verify.py --report .runtime/fresh-study.json --output .runtime/fr
 
 The final two commands start and stop their own disposable cluster. The default binary is `.runtime/chamber.exe` on Windows and `.runtime/chamber` elsewhere; `--binary` selects another path.
 
-## Job grounding
-
 ## Boundaries and retained work
 
 This trusted-local-user lab has fixed three-voter membership. Transport is unauthenticated and unencrypted; every listener binds to `127.0.0.1`. There are no Byzantine peers, membership changes, multiple physical failure domains, rolling upgrades or disk-loss recovery. Process termination is tested; power loss and hardware fsync behavior are not.

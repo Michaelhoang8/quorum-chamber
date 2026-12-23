@@ -15,7 +15,7 @@ Consensus/storage dependencies are unmodified. `go.mod` and `go.sum` pin their t
 
 Spline Sans and Fragment Mono are bundled from pinned Google Fonts commits with exact source URLs, SHA-256 and publisher OFL files in [font provenance](../web/fonts/provenance.json). Fonts load locally, without third-party browser requests. Exact publisher licence bytes are preserved.
 
-## Protocol and job references
+## Protocol references
 
 - Diego Ongaro and John Ousterhout, [In Search of an Understandable Consensus Algorithm](https://raft.github.io/raft.pdf), extended paper. The implementation uses HashiCorp's library rather than independently claiming to reproduce every paper feature.
 - Leslie Lamport, [Paxos Made Simple](https://lamport.org/pubs/paxos-simple.pdf), background for the separately retained original model.
