@@ -1,6 +1,6 @@
 {
   "recorded_at_utc": "2026-11-29T21:08:00.471053+00:00",
-  "scope": "Existing actual running-app CUA screenshots. Filesystem timestamps are file-save times, not independent interaction timestamps. Full-page JPEG dimensions can exceed the requested viewport.",
+  "scope": "Existing actual running-app browser screenshots. Filesystem timestamps are file-save times, not independent interaction timestamps. Full-page JPEG dimensions can exceed the requested viewport.",
   "images": [
     {
       "path": "docs/screenshots/replicas.jpg",
@@ -9,7 +9,7 @@
       "width": 1265,
       "height": 1683,
       "file_written_utc": "2026-11-29T20:58:55.420587+00:00",
-      "capture_tool": "Root CUA browser screenshot",
+      "capture_tool": "Browser screenshot",
       "requested_viewport": [
         1280,
         720
@@ -23,7 +23,7 @@
       "width": 1265,
       "height": 1831,
       "file_written_utc": "2026-11-29T20:59:43.796432+00:00",
-      "capture_tool": "Root CUA browser screenshot",
+      "capture_tool": "Browser screenshot",
       "requested_viewport": [
         1280,
         720
@@ -37,7 +37,7 @@
       "width": 1265,
       "height": 1631,
       "file_written_utc": "2026-11-29T20:59:59.783187+00:00",
-      "capture_tool": "Root CUA browser screenshot",
+      "capture_tool": "Browser screenshot",
       "requested_viewport": [
         1280,
         720
@@ -51,7 +51,7 @@
       "width": 1265,
       "height": 712,
       "file_written_utc": "2026-11-29T21:00:37.036779+00:00",
-      "capture_tool": "Root CUA browser screenshot",
+      "capture_tool": "Browser screenshot",
       "requested_viewport": [
         1280,
         720
@@ -65,7 +65,7 @@
       "width": 1265,
       "height": 712,
       "file_written_utc": "2026-11-29T21:00:56.129654+00:00",
-      "capture_tool": "Root CUA browser screenshot",
+      "capture_tool": "Browser screenshot",
       "requested_viewport": [
         1280,
         720
@@ -79,7 +79,7 @@
       "width": 1265,
       "height": 712,
       "file_written_utc": "2026-11-29T21:01:03.673707+00:00",
-      "capture_tool": "Root CUA browser screenshot",
+      "capture_tool": "Browser screenshot",
       "requested_viewport": [
         1280,
         720
@@ -93,7 +93,7 @@
       "width": 1265,
       "height": 1439,
       "file_written_utc": "2026-11-29T21:01:11.755952+00:00",
-      "capture_tool": "Root CUA browser screenshot",
+      "capture_tool": "Browser screenshot",
       "requested_viewport": [
         1280,
         720
@@ -107,7 +107,7 @@
       "width": 1265,
       "height": 712,
       "file_written_utc": "2026-11-29T21:05:05.033115+00:00",
-      "capture_tool": "Root CUA browser screenshot",
+      "capture_tool": "Browser screenshot",
       "requested_viewport": [
         1280,
         720
@@ -121,7 +121,7 @@
       "width": 1265,
       "height": 712,
       "file_written_utc": "2026-11-29T21:05:38.235316+00:00",
-      "capture_tool": "Root CUA browser screenshot",
+      "capture_tool": "Browser screenshot",
       "requested_viewport": [
         1280,
         720
@@ -135,7 +135,7 @@
       "width": 1265,
       "height": 712,
       "file_written_utc": "2026-11-29T21:05:56.707761+00:00",
-      "capture_tool": "Root CUA browser screenshot",
+      "capture_tool": "Browser screenshot",
       "requested_viewport": [
         1280,
         720
@@ -149,7 +149,7 @@
       "width": 375,
       "height": 812,
       "file_written_utc": "2026-11-29T21:06:33.909116+00:00",
-      "capture_tool": "Root CUA browser screenshot",
+      "capture_tool": "Browser screenshot",
       "requested_viewport": [
         390,
         844

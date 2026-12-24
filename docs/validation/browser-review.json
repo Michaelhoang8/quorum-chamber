@@ -1,6 +1,6 @@
 {
   "reviewed_at": "2026-11-29",
-  "tool": "Root CUA, actual running app and native download",
+  "tool": "Browser, actual running app and native download",
   "cluster": "ede5326c5da4168463e9cf3e58376641",
   "workspace": ".runtime/demo",
   "source_sha256": {

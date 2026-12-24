@@ -27,7 +27,7 @@ Frontend tests execute actual functions with host-side DOM/request doubles; they
 
 ## Actual browser review
 
-The root reviewer operated the live app through CUA and inspected all eleven saved JPEGs. Desktop requested viewport was 1280×720; mobile was 390×844 with a 375 px document/client width and no page-level overflow. Local Spline Sans loaded; no console errors or warnings were observed. [Image hashes, dimensions and workflows](validation/screenshots.json).
+The live app was reviewed in a browser, with inspection of all eleven saved JPEGs. Desktop requested viewport was 1280×720; mobile was 390×844 with a 375 px document/client width and no page-level overflow. Local Spline Sans loaded; no console errors or warnings were observed. [Image hashes, dimensions and workflows](validation/screenshots.json).
 
 The review persisted n3's snapshot at index 16, isolated n1, observed n3's term-3 majority leadership and retried a command rejected by n1 onto n3. A separate `qa.retry` command lost its reply after commit; an exact retry returned version 1/original index 19. The register view showed the isolated node lagging, then convergence after all six routes healed. The reviewer killed n1 (PID 1832), restarted it with existing files (PID 23784), and issued a logged read at index 21. The final export contains 16 receipts and 24 attempts, with all replicas agreeing.
 

@@ -1,4 +1,4 @@
-"""Record existing CUA captures; this script never captures or renders a browser."""
+"""Record existing browser captures; this script never captures or renders a browser."""
 
 from datetime import datetime, timezone
 import hashlib
@@ -59,14 +59,14 @@ def main():
                 "file_written_utc": datetime.fromtimestamp(
                     path.stat().st_mtime, timezone.utc
                 ).isoformat(),
-                "capture_tool": "Root CUA browser screenshot",
+                "capture_tool": "Browser screenshot",
                 "requested_viewport": [390, 844] if stem == "mobile" else [1280, 720],
                 "workflow": caption,
             }
         )
     report = {
         "recorded_at_utc": datetime.now(timezone.utc).isoformat(),
-        "scope": "Existing actual running-app CUA screenshots. Filesystem timestamps are file-save times, not independent interaction timestamps. Full-page JPEG dimensions can exceed the requested viewport.",
+        "scope": "Existing actual running-app browser screenshots. Filesystem timestamps are file-save times, not independent interaction timestamps. Full-page JPEG dimensions can exceed the requested viewport.",
         "images": images,
     }
     (ROOT / "docs/validation/screenshots.json").write_text(
