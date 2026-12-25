@@ -41,26 +41,6 @@ jobs:
         run: go build -o .runtime/chamber ./cmd/chamber
       - run: python scripts/validate.py --output .runtime/ci-study.json
       - run: python scripts/verify.py --report .runtime/ci-study.json --output .runtime/ci-oracle.json
-      - name: TEMP pictures
-        if: runner.os == 'Linux'
-        run: |
-          pip install playwright && python -m playwright install --with-deps chromium
-          ./.runtime/chamber serve --workspace .runtime/demo --port 8905 &
-          sleep 8
-          python scripts/seed_demo.py --url http://127.0.0.1:8905
-          python /dev/stdin <<'PY'
-          import base64
-          from playwright.sync_api import sync_playwright
-          with sync_playwright() as p:
-              b = p.chromium.launch(); g = b.new_page(viewport={"width": 1440, "height": 1080}, device_scale_factor=1)
-              def shot(n):
-                  print("PIC", n, base64.b64encode(g.screenshot(type="jpeg", quality=88)).decode(), flush=True)
-              g.goto("http://127.0.0.1:8905"); g.wait_for_timeout(2500); shot("calm")
-              print("HTML", base64.b64encode(g.content().encode()).decode()[:200])
-              g.click("text=Cut it off"); g.wait_for_timeout(5000); shot("cut")
-              g.click("text=Records"); g.wait_for_timeout(1500); shot("records")
-              b.close()
-          PY
       - uses: actions/upload-artifact@v4
         if: always()
         with:
