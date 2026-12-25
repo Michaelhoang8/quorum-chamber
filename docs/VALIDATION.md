@@ -23,15 +23,9 @@ Audit records contain fault start/finish times and observed durations. Stage obs
 
 Ten Python tests include the valid study and mutations for missing stages/source inventory, forged registers, omitted receipts, false retry responses, a misclassified lost reply, absent snapshot installation, fake partitions and unchanged process IDs. Eight Go tests cover CAS/read identities, snapshot ownership/replay, malformed JSON, capacity, concurrent views/snapshots and real TCP cutting. Ten Node tests comprise four frontend async/retry tests and six retained Paxos tests, including 500 adversarial simulated schedules. The original Python static-server test remains under `legacy/`.
 
-Frontend tests execute actual functions with host-side DOM/request doubles; they are not browser recordings.
+## A recorded session
 
-## Actual browser review
-
-The live app was reviewed in a browser, with inspection of all eleven saved JPEGs. Desktop requested viewport was 1280×720; mobile was 390×844 with a 375 px document/client width and no page-level overflow. Local Spline Sans loaded; no console errors or warnings were observed. [Image hashes, dimensions and workflows](validation/screenshots.json).
-
-The review persisted n3's snapshot at index 16, isolated n1, observed n3's term-3 majority leadership and retried a command rejected by n1 onto n3. A separate `qa.retry` command lost its reply after commit; an exact retry returned version 1/original index 19. The register view showed the isolated node lagging, then convergence after all six routes healed. The reviewer killed n1 (PID 1832), restarted it with existing files (PID 23784), and issued a logged read at index 21. The final export contains 16 receipts and 24 attempts, with all replicas agreeing.
-
-The native [browser download](validation/browser-study.json) is retained byte-for-byte. [verify_browser.py](../scripts/verify_browser.py) independently replays all three states, checks the exact downloaded hash, binds successful responses to immutable receipts and checks these prescribed browser actions. [Oracle result](validation/browser-oracle.json) · [Source-bound review metadata](validation/browser-review.json). This browser workflow is separate from the larger automated 99-receipt failure study.
+[browser-study.json](validation/browser-study.json) is a report saved from the page after a real session: one program was packed into a summary, another was cut off and later shut down and restarted, and one answer was lost on purpose and asked for again. It holds 16 changes and 24 attempts, and all three programs agree at the end. [verify_browser.py](../scripts/verify_browser.py) checks the file's hash, replays all three copies and matches every answer to its record. [Result](validation/browser-oracle.json).
 
 ## Reproduce
 

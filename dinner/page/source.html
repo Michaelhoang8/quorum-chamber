@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pizza or tacos?</title>
+<style>
+@font-face{font-family:Show;src:url(data:font/woff2;base64,@@SHOW@@) format("woff2")}
+@font-face{font-family:Text;src:url(data:font/woff2;base64,@@TEXT@@) format("woff2");font-weight:700}
+:root{--orange:#ff7a1f;--ink:#15121a;--sky:#4cc9f5;--sun:#ffdc2e;--pink:#ff5c93;--lime:#6fd64f;--paper:#fff}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--orange);color:var(--ink);font:700 1.16rem/1.42 Text,sans-serif}
+h1,h2,h3{font-family:Show,sans-serif;font-weight:400;margin:0;letter-spacing:.02em;line-height:.95;text-wrap:balance}
+h1{font-size:clamp(4.6rem,14vw,12.5rem);color:#fff;-webkit-text-stroke:clamp(2.5px,.36vw,5px) var(--ink);paint-order:stroke fill;text-shadow:clamp(4px,.7vw,10px) clamp(4px,.7vw,10px) 0 var(--ink)}
+h2{font-size:clamp(2.6rem,5.6vw,4.9rem)}
+p{margin:.7rem 0;max-width:58ch;text-wrap:pretty}
+.in{max-width:1400px;margin:auto;padding:0 clamp(14px,4vw,48px)}
+.top{padding:clamp(20px,3vw,40px) 0;background:radial-gradient(#ffa056 26%,transparent 27%) 0 0/16px 16px}
+.lead{background:#fff;border:5px solid var(--ink);padding:16px 24px;margin:clamp(18px,3vw,34px) 0 0;font-size:1.26rem;max-width:54ch}
+.lead p{margin:.4rem 0}
+button{font:700 1.14rem/1.2 Text;min-height:54px;padding:12px 20px;border:4px solid var(--ink);background:#fff;color:var(--ink);cursor:pointer;border-radius:0}
+button:hover{background:var(--sun)}
+.go{font:400 clamp(1.9rem,3.4vw,2.8rem)/1 Show;letter-spacing:.03em;background:var(--ink);color:#fff;padding:18px 34px}
+.go:hover{background:var(--pink);color:var(--ink)}
+:focus-visible{outline:5px solid #1f4bff;outline-offset:3px}
+section{padding:clamp(34px,5vw,70px) 0}
+.rules{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin:24px 0}
+.rules button{text-align:left;background:var(--lime);padding:16px;min-height:178px;display:flex;flex-direction:column;justify-content:space-between;gap:12px;line-height:1.25}
+.rules button[aria-pressed=false]{background:#fff;color:#5c5562}
+.rules button[aria-pressed=false] span{text-decoration:line-through;text-decoration-thickness:3px}
+.rules i{font:400 1.7rem/1 Show;letter-spacing:.03em}
+.act{display:flex;flex-wrap:wrap;gap:18px 28px;align-items:center}
+#count{font:400 clamp(1.6rem,3vw,2.5rem)/1.05 Show;letter-spacing:.02em}
+#result{background:#fff;border-block:6px solid var(--ink)}
+#strip{list-style:none;padding:0;margin:28px 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px}
+#strip li{border:5px solid var(--ink);background:var(--c);position:relative;height:330px;overflow:hidden;display:flex;flex-direction:column}
+#strip .cap{background:var(--sun);border-bottom:4px solid var(--ink);padding:5px 11px;font-size:1.02rem;line-height:1.22;position:relative;z-index:2}
+#strip .say{background:#fff;border:4px solid var(--ink);border-radius:24px;padding:10px 14px;margin:13px 12px 0;line-height:1.22;font-size:1.09rem;position:relative;z-index:2;align-self:flex-start;max-width:94%}
+#strip .say::after{content:"";position:absolute;left:var(--x,56px);bottom:-19px;border:10px solid transparent;border-top-color:var(--ink)}
+#strip svg{position:absolute;bottom:0;left:0;width:100%;height:178px}
+#strip .boom{position:absolute;right:8px;bottom:14px;font:400 2.2rem/.88 Show;color:var(--sun);-webkit-text-stroke:5px var(--ink);paint-order:stroke fill;transform:rotate(-9deg);z-index:3;text-align:center}
+.end{border:5px solid var(--ink);padding:20px 26px;margin-top:22px;background:var(--c);font-size:1.28rem}
+.end b{font:400 2.5rem/1 Show;display:block;letter-spacing:.02em;margin-bottom:6px}
+.play{background:var(--sky);border-bottom:6px solid var(--ink)}
+.books{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:24px 0}
+.books div{background:#fff;border:5px solid var(--ink);padding:14px 18px;min-height:150px;background-image:repeating-linear-gradient(transparent 0 33px,#cfe3f7 33px 35px)}
+.books h3{font-size:2.1rem;margin-bottom:6px}
+.books b{font:400 1.8rem/1 Show}
+.next{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:10px;margin-top:14px}
+.next button{text-align:left;font-size:1.05rem}
+.old{background:var(--sun)}
+.old .two{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(24px,5vw,70px)}
+footer{background:var(--ink);color:#fff;padding:30px 0 46px}
+a{color:inherit}
+@media(max-width:1000px){.rules{grid-template-columns:1fr 1fr}.rules button{min-height:140px;padding:13px}}
+@media(max-width:700px){.books{grid-template-columns:1fr}.books div{min-height:0}.old .two{grid-template-columns:1fr}.rules button{font-size:1.02rem}.rules i{font-size:1.4rem}}
+</style>
+<div class="top"><div class="in">
+<h1>Pizza or tacos?</h1>
+<div class="lead"><p>Ana, Ben and Cleo are picking dinner by text. Pat wants pizza. Quinn wants tacos. Messages show up late or never, and phones die.</p><p>Can you make sure the group never settles on two dinners?</p></div>
+</div></div>
+<section><div class="in">
+<h2>Five rules keep them safe</h2>
+<p>Click a rule to break it. Then try every evening that could possibly happen, in every order.</p>
+<div class="rules" id="rules"></div>
+<div class="act"><button class="go" id="go">Try every evening</button><span id="count" aria-live="polite"></span></div>
+</div></section>
+<section id="result" hidden><div class="in"><h2 id="head"></h2><p id="sub"></p><ol id="strip"></ol><div class="end" id="end"></div></div></section>
+<section class="play" id="play"><div class="in"><h2>Or run the evening yourself</h2>
+<p id="how"></p>
+<div class="books" id="books"></div>
+<div class="act"><button id="undo">Undo</button><button id="restart">Start over</button><span id="now" aria-live="polite" style="font-size:1.25rem"></span></div>
+<div class="next" id="next"></div>
+</div></section>
+<section class="old"><div class="in two"><div><h2>Why this matters</h2><p>Banks, shops and hospitals keep the same record on several computers, so one can break without losing anything. Those computers have the same problem as the friends. If two of them settle on different answers, someone gets paid twice.</p><p>These five rules are called Paxos. Many large databases use it, or a close relative called Raft.</p></div><div><h2>What it can’t fix</h2><p>The rules stop two dinners. They don’t promise any dinner. If Pat and Quinn keep interrupting each other, everyone stays hungry.</p><p>This tries three friends and three rounds. That covers every slip on this page, but it isn’t a proof for every group size.</p></div></div></section>
+<footer><div class="in"><p>The other half of this project runs the real thing: three programs that keep the same records while you cut their connections and shut them down. <a href="https://github.com/Michaelhoang8/quorum-chamber">See how</a></p></div></footer>
+<script type="module">
+@@CODE@@
+</script>
+</html>

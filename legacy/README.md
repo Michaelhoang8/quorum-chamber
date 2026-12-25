@@ -1,14 +1,10 @@
 # Retained single-decree Paxos model
 
-The original implementation is preserved in this directory. Run its commands from `legacy/`. Its protocol behavior and original tests are unchanged; the later rebuild supplies locally bundled Spline Sans / Fragment Mono fonts. The screenshot below is historical evidence of the original model, not the real-process Raft lab.
+The original implementation is preserved in this directory. Run its commands from `legacy/`. Its protocol behavior and original tests are unchanged; the later rebuild supplies locally bundled Spline Sans / Fragment Mono fonts.
 
 # Quorum Chamber
 
 A single-decree Paxos simulator with explicit message delivery, loss, duplication, acceptor crashes/restarts, branching replay, and quorum evidence. It distinguishes a value being chosen from a proposer learning that fact.
-
-![Paxos adoption workbench](docs/workbench.png)
-
-The dark protocol console separates historical quorum witnesses from proposer knowledge. Acceptor panels briefly highlight changed state; offline panels use a hatched surface. Reduced-motion preferences disable transitions. The preview shows event seven, before P receives its acceptance acknowledgments.
 
 ## Run
 

@@ -92,7 +92,7 @@ function renderLogs() {
           return `<button class="log-cell ${exists ? state : "absent"} ${changed ? "changed" : ""} ${selectedEntry?.node === node.id && selectedEntry.index === index ? "active" : ""}" data-log="${index}" data-node="${node.id}" data-focus="${node.id}-${index}" ${exists ? "" : "disabled"} aria-label="${node.id}, index ${index}, ${prefix ? "snapshot-covered" : log ? `term ${log.term}, ${state}` : "not present"}"><span>${index}</span><small>${prefix ? "snap" : log ? `t${log.term}` : "—"}</small></button>`;
         })
         .join("");
-      return `<article class="replica-lane ${selected === node.id ? "selected" : ""}"><button class="node-label" data-select="${node.id}" data-focus="select-${node.id}" aria-label="Inspect node ${node.id}"><strong>${node.id}</strong><span class="${role === "Leader" ? "role-leader" : !v ? "role-offline" : ""}">${escape(role)}</span></button><div class="lane-content">${v ? `<div class="lane-meta"><span>term <b>${escape(v.stats.term)}</b></span><span>commit <b>${escape(v.stats.commit_index)}</b></span><span>applied <b>${escape(v.stats.applied_index)}</b></span></div><div class="log-scroll" data-node="${node.id}"><div class="log-strip">${cells}</div></div>` : `<div class="offline-lane">Process unavailable. Durable files remain in its workspace.</div>`}</div></article>`;
+      return `<article class="replica-lane ${selected === node.id ? "selected" : ""}"><button class="node-label" data-select="${node.id}" data-focus="select-${node.id}" aria-label="Inspect node ${node.id}"><strong>${node.id}</strong><span class="${role === "Leader" ? "role-leader" : !v ? "role-offline" : ""}">${escape(role)}</span></button><div class="lane-content">${v ? `<div class="lane-meta"><span>round <b>${escape(v.stats.term)}</b></span><span>agreed up to <b>${escape(v.stats.commit_index)}</b></span><span>used up to <b>${escape(v.stats.applied_index)}</b></span></div><div class="log-scroll" data-node="${node.id}"><div class="log-strip">${cells}</div></div>` : `<div class="offline-lane">Shut down. Its files are still there.</div>`}</div></article>`;
     })
     .join("");
   for (const el of document.querySelectorAll(".log-strip"))
@@ -109,16 +109,16 @@ function renderNode() {
   const member = observation.config.members.find((m) => m.id === selected);
   const snapshots = v?.snapshots || [];
   const values = [
-    ["Role", v?.role || "Unavailable"],
-    ["Process", v ? `PID ${v.pid}` : "Stopped"],
-    ["Observed leader", v?.leader || "None"],
-    ["Current term", v?.stats.term ?? "—"],
-    ["Applied index", v?.stats.applied_index ?? "—"],
-    ["Logical receipts", v?.state.receipts.length ?? "—"],
+    ["Role", v?.role || "Shut down"],
+    ["Program", v ? `PID ${v.pid}` : "Stopped"],
+    ["Thinks the leader is", v?.leader || "None"],
+    ["Round", v?.stats.term ?? "—"],
+    ["Used up to", v?.stats.applied_index ?? "—"],
+    ["Changes", v?.state.receipts.length ?? "—"],
     [
-      "Newest snapshot",
+      "Last summary",
       snapshots.length
-        ? `index ${Math.max(...snapshots.map((s) => s.index))}`
+        ? `up to ${Math.max(...snapshots.map((s) => s.index))}`
         : "None",
     ],
     ["Raft port", member.raft.split(":")[1]],
@@ -140,7 +140,7 @@ function renderRegisters() {
     ),
   ].sort();
   $("#register-table").innerHTML = keys.length
-    ? `<table><thead><tr><th>Register</th>${observation.nodes.map((n) => `<th>${n.id}</th>`).join("")}</tr></thead><tbody>${keys
+    ? `<table><thead><tr><th>Record</th>${observation.nodes.map((n) => `<th>${n.id}</th>`).join("")}</tr></thead><tbody>${keys
         .map(
           (key) =>
             `<tr><td><code>${escape(key)}</code></td>${observation.nodes
@@ -151,12 +151,12 @@ function renderRegisters() {
               .join("")}</tr>`,
         )
         .join("")}</tbody></table>`
-    : `<p class="empty">No register writes have committed.</p>`;
+    : `<p class="empty">No records yet.</p>`;
 }
 
 function renderTransport() {
   $("#transport-table").innerHTML =
-    `<table><thead><tr><th>Route</th><th>State</th><th>Transferred</th><th>Accepted</th><th>Control</th></tr></thead><tbody>${observation.links.map((link) => `<tr><td><code>${link.from} / ${link.to}</code><small>port ${escape(link.address.split(":")[1])}</small></td><td class="${link.blocked ? "link-blocked" : "link-open"}">${link.blocked ? "Blocked" : "Open"}<small>${link.connections} active streams</small></td><td><code>${fmt(link.bytes)} B</code></td><td><code>${link.accepted}</code><small>${link.dropped} rejected</small></td><td><button class="table-action" data-link="${link.from}>${link.to}" data-block="${!link.blocked}" data-focus="link-${link.from}-${link.to}" ${busy ? "disabled" : ""}>${link.blocked ? "Open" : "Block"}</button></td></tr>`).join("")}</tbody></table>`;
+    `<table><thead><tr><th>From / to</th><th>State</th><th>Sent</th><th>Opened</th><th></th></tr></thead><tbody>${observation.links.map((link) => `<tr><td><code>${link.from} / ${link.to}</code><small>port ${escape(link.address.split(":")[1])}</small></td><td class="${link.blocked ? "link-blocked" : "link-open"}">${link.blocked ? "Blocked" : "Open"}<small>${link.connections} open now</small></td><td><code>${fmt(link.bytes)} B</code></td><td><code>${link.accepted}</code><small>${link.dropped} refused</small></td><td><button class="table-action" data-link="${link.from}>${link.to}" data-block="${!link.blocked}" data-focus="link-${link.from}-${link.to}" ${busy ? "disabled" : ""}>${link.blocked ? "Open" : "Block"}</button></td></tr>`).join("")}</tbody></table>`;
 }
 
 function renderHistory() {
@@ -164,8 +164,8 @@ function renderHistory() {
   $("#history-count").textContent =
     `${rows.length} shown / ${observation.history.length} total`;
   $("#history-table").innerHTML = rows.length
-    ? `<table><thead><tr><th>Attempt</th><th>Operation</th><th>Observed result</th><th>Elapsed</th><th>Target</th></tr></thead><tbody>${rows.map((row) => `<tr><td><code>${row.sequence}</code><small>${escape(new Date(row.started).toLocaleTimeString("en-CA", { hour12: false }))}</small></td><td>${row.kind === "command" ? `${escape(row.command.op)} · <code>${escape(row.command.key)}</code><small>${escape(row.command.id)}</small>` : escape(row.action)}</td><td><span class="outcome ${escape(row.outcome)}">${escape(row.outcome)}</span><small>${escape(row.reply?.result?.code || (row.outcome === "unknown" ? "Retry the same identity" : row.reply?.error || ""))}</small></td><td><code>${row.duration_ms.toFixed(1)} ms</code></td><td>${row.node}</td></tr>`).join("")}</tbody></table>`
-    : `<p class="empty">No controller attempts recorded.</p>`;
+    ? `<table><thead><tr><th>No.</th><th>What</th><th>Result</th><th>Took</th><th>Asked</th></tr></thead><tbody>${rows.map((row) => `<tr><td><code>${row.sequence}</code><small>${escape(new Date(row.started).toLocaleTimeString("en-CA", { hour12: false }))}</small></td><td>${row.kind === "command" ? `${escape(row.command.op)} · <code>${escape(row.command.key)}</code><small>${escape(row.command.id)}</small>` : escape(row.action)}</td><td><span class="outcome ${escape(row.outcome)}">${escape(row.outcome)}</span><small>${escape(row.reply?.result?.code || (row.outcome === "unknown" ? "Send it again to find out" : row.reply?.error || ""))}</small></td><td><code>${row.duration_ms.toFixed(1)} ms</code></td><td>${row.node}</td></tr>`).join("")}</tbody></table>`
+    : `<p class="empty">Nothing tried yet.</p>`;
 }
 
 function renderReceipts() {
@@ -180,7 +180,7 @@ function renderReceipts() {
             `<div class="receipt"><span class="receipt-index">i${row.result.index}</span><div class="receipt-main"><strong>${escape(row.command.key)} · ${escape(row.result.value || "(empty)")}</strong><small>v${row.result.version} · ${escape(row.command.id)}</small></div><span class="outcome ${row.result.code === "conflict" ? "conflict" : ""}">${escape(row.result.code)}</span></div>`,
         )
         .join("")
-    : `<p class="empty">${source ? "No logical receipts yet." : "Replica is unavailable."}</p>`;
+    : `<p class="empty">${source ? "No changes yet." : "This one is shut down."}</p>`;
 }
 
 function render() {
@@ -196,9 +196,9 @@ function render() {
         JSON.stringify(available[0].view.state.receipts),
     );
   $("#summary").textContent =
-    `${available.length}/3 processes available · ${leader() ? `${leader()} reports leader` : "No leader observed"} · ${equal ? "Logical receipts agree" : "Replica observations differ"}`;
+    `${available.length}/3 running. ${leader() ? `${leader()} is the leader` : "There’s no leader"}. ${equal ? "All three agree." : "They don’t match right now."}`;
   $("#sample-time").textContent =
-    `${paused ? "View paused" : "Sampled"} ${new Date(observation.observed_at).toLocaleTimeString("en-CA", { hour12: false })}`;
+    `${paused ? "Paused at" : "Checked at"} ${new Date(observation.observed_at).toLocaleTimeString("en-CA", { hour12: false })}`;
   $("#connection-indicator").classList.add("connected");
   renderLogs();
   renderNode();
@@ -222,7 +222,7 @@ async function refresh() {
   } catch (error) {
     if (mine !== generation) return;
     $("#connection-indicator").classList.remove("connected");
-    $("#summary").textContent = `Observation unavailable: ${error.message}`;
+    $("#summary").textContent = `Can’t reach them: ${error.message}`;
   }
 }
 
@@ -251,10 +251,10 @@ async function control(action, node = selected, extra = {}) {
       ...extra,
     });
     notify(
-      `${node}: ${action === "kill" ? "process terminated; durable files retained" : action === "start" ? "restart requested; inspect readiness below" : action === "isolate" ? "four directed links blocked" : action === "heal" ? "all six links opened" : action === "snapshot" ? "snapshot persisted" : "directed link updated"}.`,
+      `${node}: ${action === "kill" ? "shut down, files kept" : action === "start" ? "starting again" : action === "isolate" ? "cut off from the other two" : action === "heal" ? "everything is connected again" : action === "snapshot" ? "log packed into a summary" : "connection changed"}.`,
     );
   } catch (error) {
-    notify(`Control result: ${error.message}`);
+    notify(`That didn’t work: ${error.message}`);
   } finally {
     busy = false;
     await refresh();
@@ -273,8 +273,8 @@ function setFormPending(locked) {
   ])
     field(name).disabled = locked;
   $("#submit-command").textContent = locked
-    ? "Retry exact command"
-    : "Submit command";
+    ? "Send it again"
+    : "Send";
 }
 
 function freshCommand() {

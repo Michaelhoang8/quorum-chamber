@@ -1,6 +1,6 @@
 # Provenance and licences
 
-All configuration commands and failure workloads are authored **fictional fixtures**. No private repository, customer traffic, production metrics, credentials or private data is used. The application itself generates the retained RPC effects, log/snapshot state and timing observations during local execution.
+All configuration commands and failure workloads are **made up**. No private repository, customer traffic, production metrics, credentials or private data is used. The application itself generates the retained RPC effects, log/snapshot state and timing observations during local execution.
 
 ## Dependencies
 
@@ -20,4 +20,4 @@ Spline Sans and Fragment Mono are bundled from pinned Google Fonts commits with 
 - Diego Ongaro and John Ousterhout, [In Search of an Understandable Consensus Algorithm](https://raft.github.io/raft.pdf), extended paper. The implementation uses HashiCorp's library rather than independently claiming to reproduce every paper feature.
 - Leslie Lamport, [Paxos Made Simple](https://lamport.org/pubs/paxos-simple.pdf), background for the separately retained original model.
 
-Actual browser evidence, automated process experiments and historical simulator captures are labeled separately.
+`dinner/` uses Bangers and Comic Neue, both under the SIL Open Font License, with the licence files beside them.

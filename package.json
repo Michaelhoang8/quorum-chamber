@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "node --test tests/frontend.test.mjs legacy/tests/core.test.js",
-    "check": "node --check web/app.js && node --check legacy/core.js && node --check legacy/app.js && node --check legacy/worker.js"
+    "test": "node --test tests/frontend.test.mjs tests/dinner.test.mjs legacy/tests/core.test.js",
+    "check": "node --check web/app.js && node --check dinner/model.js && node --check legacy/core.js && node --check legacy/app.js && node --check legacy/worker.js"
   }
 }

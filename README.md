@@ -1,12 +1,30 @@
 # Quorum Chamber
 
-A three-process replication lab with real TCP transport, durable Raft logs, compare-and-swap registers, exact request retries, snapshots, and controlled process/network faults.
+How do three computers agree on something when messages get lost and any of them can crash? It's how a bank's records survive a dead server.
 
-HashiCorp Raft implements consensus. This project implements the state machine, command identities, process ownership, directed TCP fault proxies, inspection UI and independent failure-history verification. It does not reimplement Raft or claim production distributed-database readiness.
+Start with **[Pizza or tacos?](dinner/)** Three friends pick dinner by text, and five rules keep them from ending up with two dinners. Break a rule and the page tries every evening that could possibly happen, then draws the one that goes wrong as a comic.
 
-![Actual three-process replica inspection with aligned committed log positions](docs/screenshots/replicas.jpg)
+![Breaking a rule and seeing the evening that ends with two dinners](docs/images/dinner.webp)
 
-## Run
+Download [`dinner/index.html`](dinner/index.html) and open it. There's nothing to install.
+
+With all five rules on, there are 74,681 different situations the friends can get into, and none of them has two dinners. Break any single rule and it finds the shortest way it goes wrong, in 8 to 13 steps. The friends are following Paxos, a well-known method for getting computers to agree.
+
+## The same thing with real programs
+
+The rest of this repo is that idea for real: three separate programs on your computer keeping one set of records, using HashiCorp's Raft library. You can cut one off, shut one down, or lose an answer on purpose, and watch what happens to the records.
+
+![Three programs that all wrote down the same changes](docs/images/calm.jpg)
+
+![One of them cut off from the other two](docs/images/cut.jpg)
+
+Things to try:
+
+- **Cut off the leader.** The other two pick a new one and carry on. The one that's cut off can't change anything on its own.
+- **Lose the answer on purpose.** The change goes through but you never hear back. Send the same request again and you get the first answer, and it doesn't happen twice.
+- **Shut one down, make changes, start it again.** It catches up by itself.
+
+## Run the real one
 
 Go 1.27.4 and Python 3.10+ are required; Node 22+ runs the frontend and retained-model tests. No cloud service, Docker or credentials are needed.
 
@@ -16,59 +34,40 @@ go build -o .runtime/chamber ./cmd/chamber
 ./.runtime/chamber serve --workspace .runtime/demo --port 8905
 ```
 
-On Windows, build `.runtime/chamber.exe` and invoke that path. Open **http://127.0.0.1:8905**. The controller starts three owned children and six directed TCP proxies on separately allocated loopback ports. Their addresses are saved in `cluster.json`; an occupied port causes startup failure rather than changing another service.
+On Windows, build `.runtime/chamber.exe` and invoke that path. Open **http://127.0.0.1:8905**. The controller starts three owned children and six directed TCP proxies on separately allocated loopback ports. Their addresses are saved in `cluster.json`; if a port is taken, it stops instead of touching the other program.
 
-In another terminal, populate an **empty** lab with fictional configuration values:
+In another terminal, populate an **empty** lab with made-up records:
 
 ```sh
 python scripts/seed_demo.py --url http://127.0.0.1:8905
 ```
 
-This sends actual requests, including concurrent conflicts and a reply deliberately closed after commit. It does not fabricate log entries, timing or outcomes.
+It includes a few that clash and one whose answer is lost on purpose.
 
-## Inspect and operate
+## How it's checked
 
-- **Replica logs:** aligned log positions, terms, applied indices and snapshot coverage. Select a cell to inspect its actual command.
-- **Registers:** compare observed values/versions. These independently sampled inspection reads can be stale.
-- **Transport:** inspect actual bytes/connections on each directed TCP route; block a route or heal all six.
-- **Attempt journal:** distinguish a committed result, an admission rejection and an unknown outcome. Attempts are recorded before contacting a node.
-- **Propose command:** compare-and-swap a register or issue a logged read. An expected version prevents stale edits. Lost replies retain the exact session/request identity for retry on a new leader.
-- **Replica controls:** terminate an owned process, restart its existing files, isolate a replica or force a snapshot.
-- **Export study:** download actual node observations, routes, receipts and attempts. Nodes are sampled independently; this is not one atomic cluster snapshot.
-
-The dark interface uses bundled **Spline Sans** and **Fragment Mono**, licensed under the SIL Open Font License. Animation only highlights newly observed applied positions; reduced-motion preferences disable it.
-
-![A real partition leaves n1's register observation behind the majority](docs/screenshots/lagging-registers.jpg)
-
-![Exact retry resolves the original committed result after the reply connection was closed](docs/screenshots/exact-retry.jpg)
-
-More actual browser evidence: [snapshot](docs/screenshots/snapshot.jpg), [blocked routes](docs/screenshots/partition.jpg), [minority rejection](docs/screenshots/minority-rejected.jpg), [unknown outcome](docs/screenshots/unknown-outcome.jpg), [converged registers](docs/screenshots/converged-registers.jpg), [logged read](docs/screenshots/logged-read.jpg), [attempt journal](docs/screenshots/attempt-journal.jpg), [mobile](docs/screenshots/mobile.jpg). These are running-app captures using fictional lab commands, not static previews. [Exact image inventory](docs/validation/screenshots.json).
-
-## Actual failure evidence
-
-The retained study executes **10 process/transport/HTTP checks**, capturing 11 stages and 99 logical receipts across three replicas. It exercises concurrent CAS, exact retries, a committed command with a lost reply, minority isolation, majority election, leader kill/rejoin, real snapshot transfer after compaction and cold process restart with existing files.
-
-An independent Python oracle replays every prescribed command, checks receipt hashes/registers, reconciles successful replies and checks completed-before-started ordering. Unknown requests may have committed. This is targeted invariant verification, not a general linearizability checker or formal Raft proof.
+- The dinner rules are written twice, once in JavaScript and once in Python. Both find exactly the same 74,681 situations.
+- Each broken rule's comic is replayed step by step to make sure every step is allowed.
+- For the real programs, a script kills them, cuts connections and loses answers, then a separate Python program goes through all the records and checks that nothing was lost, repeated or out of order. This runs on Linux and Windows on every push.
 
 ```sh
 go test ./...
-go vet ./...
 npm test
-npm run check
-python -m unittest discover -s tests -v
-python scripts/verify.py
-python scripts/validate.py --output .runtime/fresh-study.json
-python scripts/verify.py --report .runtime/fresh-study.json --output .runtime/fresh-oracle.json
+python -m unittest discover -s tests
+python scripts/validate.py --output .runtime/study.json
+python scripts/verify.py --report .runtime/study.json --output .runtime/result.json
 ```
 
-The final two commands start and stop their own disposable cluster. The default binary is `.runtime/chamber.exe` on Windows and `.runtime/chamber` elsewhere; `--binary` selects another path.
+<details>
+<summary>Good to know</summary>
 
-## Boundaries and retained work
+- The dinner page covers three friends, two callers and three rounds. That's enough to show why each rule matters, but it isn't a proof for bigger groups.
+- Staying safe isn't the same as finishing. With bad luck, the friends can go all night without picking anything.
+- Raft itself comes from HashiCorp. What's here is the records, the retry handling, the connection cutting, the page and the checks.
+- The real one runs on one computer only. It has no passwords or encryption, and it hasn't been tested with the power cut.
+- It holds up to 2,048 changes and 128 records.
+- The records are made up.
 
-This trusted-local-user lab has fixed three-voter membership. Transport is unauthenticated and unencrypted; every listener binds to `127.0.0.1`. There are no Byzantine peers, membership changes, multiple physical failure domains, rolling upgrades or disk-loss recovery. Process termination is tested; power loss and hardware fsync behavior are not.
+</details>
 
-Limits: 2,048 logical receipts, 128 registers, eight in-flight commands per node and 4,096 controller attempts per workspace. Idempotency records are not evicted. Diagnostic logs may grow; these bounds do not cap all memory/disk usage.
-
-The original [single-decree Paxos model](legacy/README.md) remains with its six tests and historical screenshot. Its messages and crashes are simulated; the new runtime's TCP/process evidence is separate.
-
-[Architecture](docs/ARCHITECTURE.md) · [Runbook](docs/RUNBOOK.md) · [Validation](docs/VALIDATION.md) · [Provenance](docs/PROVENANCE.md)
+More: [how it's built](docs/ARCHITECTURE.md), [running it](docs/RUNBOOK.md), [what was tested](docs/VALIDATION.md), [libraries and licences](docs/PROVENANCE.md). An older [Paxos simulator](legacy/README.md) is kept in `legacy/`.
